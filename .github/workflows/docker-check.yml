@@ -1,0 +1,22 @@
+name: Docker Build Check
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'Dockerfile'
+      - '.dockerignore'
+      - '.github/workflows/docker-check.yml'
+  workflow_dispatch:
+
+jobs:
+  docker-build:
+    name: Build Android APK via Docker
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t lumiere-vr-cinema-android .
